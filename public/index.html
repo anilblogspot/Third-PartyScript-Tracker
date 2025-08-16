@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third-Party Script Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔍 Third-Party Script Tracker</h1>
+            <p class="subtitle">Analyze websites for tracking pixels, analytics scripts, and marketing IDs</p>
+        </header>
+
+        <main class="main">
+            <section class="input-section">
+                <form id="analyzeForm" class="analyze-form">
+                    <div class="input-group">
+                        <label for="websiteUrl" class="input-label">Website URL</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="url" 
+                                id="websiteUrl" 
+                                name="websiteUrl" 
+                                placeholder="https://example.com" 
+                                required 
+                                class="url-input"
+                            >
+                            <button type="submit" class="analyze-btn" id="analyzeBtn">
+                                <span class="btn-text">Analyze</span>
+                                <span class="loader" id="loader"></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <div class="results-info">
+                        <h2 id="resultsTitle">Analysis Results</h2>
+                        <div class="results-meta">
+                            <span id="analyzedUrl" class="analyzed-url"></span>
+                            <span id="analyzedTime" class="analyzed-time"></span>
+                        </div>
+                    </div>
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalTrackers">0</span>
+                            <span class="stat-label">Trackers Found</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalScripts">0</span>
+                            <span class="stat-label">External Scripts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="typeFilter" class="filter-label">Filter by type:</label>
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">All Types</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search trackers..." 
+                            class="search-input"
+                        >
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="name">
+                                    Tracker Name
+                                    <span class="sort-indicator"></span>
+                                </th>
+                                <th class="sortable" data-sort="type">
+                                    Type
+                                    <span class="sort-indicator"></span>
+                                </th>
+                                <th class="sortable" data-sort="description">
+                                    Description
+                                    <span class="sort-indicator"></span>
+                                </th>
+                                <th class="sortable" data-sort="count">
+                                    Count
+                                    <span class="sort-indicator"></span>
+                                </th>
+                                <th>IDs / Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="no-results" id="noResults" style="display: none;">
+                    <div class="no-results-icon">🎯</div>
+                    <h3>No trackers found matching your criteria</h3>
+                    <p>Try adjusting your filters or search terms.</p>
+                </div>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Analysis Failed</h3>
+                    <p id="errorMessage"></p>
+                    <button class="retry-btn" onclick="clearError()">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Third-Party Script Tracker. Built for analyzing web tracking technologies.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
